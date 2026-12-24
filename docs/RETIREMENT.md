@@ -1,6 +1,7 @@
-# Cloud routine retirement — 2026-08-06
+# Routine retirement
 
-The seven cloud routines are retired. `issue-solver` continues unchanged.
+The seven cloud routines were retired on 2026-08-06. `issue-solver`, which ran
+in GitHub Actions, was removed on 2026-12-24.
 
 ## Why
 
@@ -67,9 +68,9 @@ scheduling artifact, not a function.
 does this. Repos still drifting are repos not yet on the `JacobPEvans/.github`
 preset; onboard those instead of re-creating the job.
 
-**`issue-solver`** — kept, unchanged. It never ran on the cloud substrate. It
-runs in GitHub Actions on a GitHub App token and has succeeded twice daily
-throughout.
+**`issue-solver`** — removed with its render script, its registry and its render
+check. It never ran on the cloud substrate. Tasks become pull requests through
+the coding job queue instead.
 
 ## Trigger ids — never reuse
 
@@ -94,17 +95,17 @@ Distributor `trig_01HoVTrJjo41JFEyzmY1tU5b`.
 
 ## What was removed from this repository
 
-- `routines/_common/` — shared fragments and `deploy.config`. The one surviving
-  value, the model id, is inlined in `issue-solver.yml`; a single-source file
-  with one reader is indirection, not a source of truth.
+- `routines/_common/` — shared fragments and `deploy.config`.
 - `.github/workflows/deploy-routines.yml` — disabled since 2026-05-19.
 - `.github/workflows/routine-monitor.yml` — it watched eight dead state files
   and reported `issue-solver` as missing every day while that job ran green, so
   its alarm had stopped carrying information.
 - `.claude/skills/deploy-routine-changes/` and the settings hook that nudged
   toward it — there is nothing left to deploy.
-- `scripts/render-all-routines.sh` — one prompt renders; `render-check.yml`
-  calls `render-routine.sh` directly.
+- `scripts/render-all-routines.sh`
+- `.github/workflows/issue-solver.yml`, `.github/workflows/render-check.yml`,
+  `scripts/render-routine.sh` and `routines/registry.yaml` — removed with
+  `issue-solver`.
 
 ## Operator steps this document does not cover
 
@@ -119,8 +120,5 @@ estate have twice been found still firing weeks later.
 
 ## Verification
 
-- `gh run list --repo dryvist/claude-code-routines` shows `issue-solver` green
-  twice daily after this change. This is the regression that matters.
-- `scripts/render-routine.sh issue-solver` produces a non-empty prompt with no
-  unresolved include markers and no frontmatter.
+- No workflow in this repository has a schedule.
 - No new comments appear on the `[routine-monitor]` tracking issue.

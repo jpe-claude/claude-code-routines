@@ -1,12 +1,6 @@
 # CODEOWNERS — review-required paths
 #
-# Routine metadata is load-bearing code that the scheduled run executes. A malicious or accidental edit can mass-mutate the
-# dryvist estate via the `dryvist-claude` GitHub App
-# (contents:write across the owner).
-#
 # Pair with branch protection requiring CODEOWNERS review.
 
-/routines/                              @JacobPEvans-personal
-/.claude/skills/deploy-routine-changes/ @JacobPEvans-personal
 /CLAUDE.md                              @JacobPEvans-personal
 /.github/CODEOWNERS                     @JacobPEvans-personal
