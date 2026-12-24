@@ -1,6 +1,6 @@
 # claude-code-routines
 
-Home of `issue-solver`: a scheduled GitHub Actions workflow that picks one
+Home of `issue-solver`: a GitHub Actions workflow, started by hand, that picks one
 Linear task and opens one ready-for-review pull request that closes it.
 
 The seven cloud routines this repo used to run were retired on 2026-08-06 with
@@ -10,9 +10,9 @@ be reused. [DESIGN.md](DESIGN.md) keeps the origin story and the lessons.
 
 ## The one routine
 
-| Routine | Schedule (UTC) | Purpose |
+| Routine | Trigger | Purpose |
 | --- | --- | --- |
-| [issue-solver][is] | `0 0,12 * * *` | Solve one Linear task, open one PR |
+| [issue-solver][is] | by hand | Solve one Linear task, open one PR |
 
 [is]: https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/automation/issue-solver.md
 
@@ -49,9 +49,9 @@ change here.
 - `routines/registry.yaml` — the catalog repository and the prompt filename.
 - `scripts/render-routine.sh` — strips OKF frontmatter, expands
   `<!-- include: fragment-<name>.md -->` markers.
-- `.github/workflows/issue-solver.yml` — the scheduled run.
+- `.github/workflows/issue-solver.yml` — the run.
 - `.github/workflows/render-check.yml` — proves the render still works, so a
-  broken prompt fails in CI rather than at 00:00 UTC.
+  broken prompt fails in CI rather than in a run.
 
 ## Installation
 
@@ -85,9 +85,7 @@ does not fall back to GitHub issues — that path belongs to `JacobPEvans/.githu
 
 ## Usage
 
-The workflow runs itself twice daily. Two things you do by hand:
-
-**Run it now** instead of waiting for the cron:
+**Run it:**
 
 ```bash
 gh workflow run issue-solver.yml --repo dryvist/claude-code-routines
