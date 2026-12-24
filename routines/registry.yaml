@@ -8,7 +8,7 @@
 #
 # issue-solver never ran on that substrate. It runs in GitHub Actions on a
 # GitHub App token, which is why it survived and why it has no `trigger_id`:
-# its schedule lives in .github/workflows/issue-solver.yml, not here.
+# it is started by hand from .github/workflows/issue-solver.yml.
 version: 1
 catalog:
   repository: jpe-ai-agents/ai-llm-prompts
