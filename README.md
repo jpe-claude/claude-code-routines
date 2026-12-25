@@ -1,99 +1,23 @@
 # claude-code-routines
 
-Home of `issue-solver`: a GitHub Actions workflow, started by hand, that picks one
-Linear task and opens one ready-for-review pull request that closes it.
+The record of scheduled Claude Code jobs that ran from this repository. No job
+runs here.
 
-The seven cloud routines this repo used to run were retired on 2026-08-06 with
-the hosting substrate they ran on. [`docs/RETIREMENT.md`](docs/RETIREMENT.md)
-records why, where each prompt's content went, and which trigger ids must never
-be reused. [DESIGN.md](DESIGN.md) keeps the origin story and the lessons.
-
-## The one routine
-
-| Routine | Trigger | Purpose |
-| --- | --- | --- |
-| [issue-solver][is] | by hand | Solve one Linear task, open one PR |
-
-[is]: https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/automation/issue-solver.md
-
-It runs in GitHub Actions on a GitHub App installation token. It never touched
-the cloud-routine substrate, which is why it kept working through the outage
-that ended the others. `workflow_dispatch` is enabled, so you can run it on
-demand without waiting for the cron.
-
-## How it fits together
-
-```text
-jpe-ai-agents/ai-llm-prompts      the prompt body lives here
-  automation/issue-solver.md
-        |
-        |  checked out by the shared checkout-prompts action
-        v
-vendor/ai-llm-prompts             the run's copy
-        |
-        |  scripts/render-routine.sh issue-solver
-        v
-.rendered-issue-solver.md         frontmatter stripped, includes expanded
-        |
-        v
-.github/workflows/issue-solver.yml
-```
-
-This repo owns the consumer half only — the schedule, the token, the model, and
-the allowed-tools list. The prompt text belongs to the catalog. Changing what
-the routine *says* is a catalog change; changing when or how it *runs* is a
-change here.
-
-### Files that matter
-
-- `routines/registry.yaml` — the catalog repository and the prompt filename.
-- `scripts/render-routine.sh` — strips OKF frontmatter, expands
-  `<!-- include: fragment-<name>.md -->` markers.
-- `.github/workflows/issue-solver.yml` — the run.
-- `.github/workflows/render-check.yml` — proves the render still works, so a
-  broken prompt fails in CI rather than in a run.
+- [`docs/RETIREMENT.md`](docs/RETIREMENT.md): why each routine ended, where its
+  content went, and which trigger ids must never be reused.
+- [`DESIGN.md`](DESIGN.md): the origin story and the lessons.
+- [`docs/CLOUD_ROUTINES_AUTH.md`](docs/CLOUD_ROUTINES_AUTH.md): the failure
+  modes of the cloud sessions.
+- [`docs/DISTRIBUTOR_RETIREMENT.md`](docs/DISTRIBUTOR_RETIREMENT.md): the end of
+  the Distributor routine.
 
 ## Installation
 
-Clone the prompt catalog into `vendor/` — without it there is no prompt to render:
-
-```bash
-git clone git@github.com:dryvist/claude-code-routines.git
-cd claude-code-routines
-git clone https://github.com/jpe-ai-agents/ai-llm-prompts.git vendor/ai-llm-prompts
-scripts/render-routine.sh issue-solver   # prints the rendered prompt
-```
-
-Running the workflow needs five configured GitHub values. The App token is
-minted per run and scoped to the permissions that run actually uses; there is
-no long-lived PAT.
-
-| Name | Kind | Purpose |
-| --- | --- | --- |
-| `GH_APP_CLAUDE_BOT_ID` | variable | App id for the token |
-| `GH_APP_CLAUDE_BOT_PRIVATE_KEY` | secret | Signing key for that App |
-| `LLM_ROUTER_API_KEY` | secret | Authenticates requests to the org LLM router |
-| `LLM_ROUTER_BASE_URL` | secret | The org LLM router endpoint |
-| `LINEAR_API_KEY` | secret | Reads the task queue |
-
-The run uses the router's `medium` role on the `review` runner pool. The router
-serves local models first and alone decides any fallback; the workflow never
-calls a cloud provider directly.
-
-With `LINEAR_API_KEY` unset the run reports a configuration gap and exits. It
-does not fall back to GitHub issues — that path belongs to `JacobPEvans/.github-ai`.
+Nothing to install.
 
 ## Usage
 
-**Run it:**
+Read the documents. The prompt texts are in the [prompt catalog][catalog] under
+`automation/`.
 
-```bash
-gh workflow run issue-solver.yml --repo dryvist/claude-code-routines
-gh run watch --repo dryvist/claude-code-routines
-```
-
-**Change what it says.** The prompt text belongs to the catalog, so:
-
-1. Open a PR against `jpe-ai-agents/ai-llm-prompts` changing
-   `automation/issue-solver.md`.
-2. After the catalog releases it, dispatch a run rather than waiting.
+[catalog]: https://github.com/jpe-ai-agents/ai-llm-prompts

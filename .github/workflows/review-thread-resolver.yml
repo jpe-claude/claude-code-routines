@@ -5,8 +5,8 @@
 # merges. Only touches bot-only threads that are outdated or failure notices;
 # substantive human/bot feedback is never resolved.
 #
-# Permissions are job-scoped and the App key is passed explicitly (zizmor:
-# excessive-permissions, secrets-inherit). contents: write is required by the
+# Permissions are job-scoped (zizmor: excessive-permissions). The job uses its
+# own GITHUB_TOKEN and gets no App key. contents: write is required by the
 # resolveReviewThread GraphQL mutation. No concurrency block on purpose: a
 # caller sharing the reusable workflow's exact concurrency group causes an
 # opaque 0-job startup_failure.
@@ -24,6 +24,4 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: JacobPEvans/.github-ai/.github/workflows/review-thread-resolver.yml@v2
-    secrets:
-      GH_APP_CLAUDE_BOT_PRIVATE_KEY: ${{ secrets.GH_APP_CLAUDE_BOT_PRIVATE_KEY }}
+    uses: JacobPEvans/.github-ai/.github/workflows/review-thread-resolver.yml@v4
