@@ -12,8 +12,6 @@ jobs:
       id-token: write
       pull-requests: write
     uses: JacobPEvans/.github-ai/.github/workflows/_ai-merge-gate-oidc.yml@v4
-    with:
-      runner_label: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'review' || 'ubuntu-latest' }}
     secrets:
       GITLEAKS_LICENSE_KEY: ${{ secrets.GITLEAKS_LICENSE_KEY }}
       LLM_ROUTER_BASE_URL: ${{ secrets.LLM_ROUTER_BASE_URL }}
